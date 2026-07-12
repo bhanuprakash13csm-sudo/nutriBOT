@@ -1,4 +1,4 @@
-name: Deploy Flutter Web to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -9,24 +9,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install Flutter
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v3
+      - uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
-
-      - name: Build Web Application
-        run: |
-          flutter pub get
-          flutter build web --release --base-href "/NUTRI_BOT/"
-
-      - name: Deploy to GitHub Pages
+          flutter-version: '3.x'
+      - run: flutter pub get
+      - run: flutter build web --release --base-href "/nutriBOT/" --dart-define=GEMINI_API_KEY="${{ secrets.GEMINI_API_KEY }}"
+      - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: build/web
-          branch: gh-pages
-          - name: Build Web Application
-  run: |
-    flutter pub get
-    flutter build web --release --base-href "/NUTRI_BOT/" --dart-define=GEMINI_API_KEY="${{ secrets.GEMINI_API_KEY }}"
