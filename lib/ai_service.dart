@@ -4,11 +4,11 @@ import 'nutrition_model.dart';
 
 class AIService {
   // lib/ai_service.dart
-  static const String apiKey = String.fromEnvironment('GEMINI_API_KEY');
-  
-  // FIX: Switched to v1 production routing using the updated, active flash alias
-  static const String _url = "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=$_apiKey";
+  // Instead of using a variable called _apiKey, use this:
+static const String _apiKey = String.fromEnvironment('GEMINI_API_KEY');
 
+// Now your URL string will work:
+static const String _url = "https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=$_apiKey";
   Future<NutritionInfo?> fetchNutrition(String foodInput) async {
     try {
       final response = await http.post(
