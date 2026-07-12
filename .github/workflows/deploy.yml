@@ -34,3 +34,5 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        # Update this line in your workflow file
+run: flutter build web --release --base-href="/nutriBOT/"
