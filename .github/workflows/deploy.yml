@@ -4,8 +4,12 @@ on:
   push:
     branches:
       - main
+
 permissions:
-  contents: write  # <--- THIS IS THE KEY PART
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +20,17 @@ jobs:
           flutter-version: '3.x'
       - run: flutter pub get
       - run: flutter build web --release --base-href "/nutriBOT/" --dart-define=GEMINI_API_KEY="${{ secrets.GEMINI_API_KEY }}"
-      - name: Deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+      
+      # Upload the build output as an artifact
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          folder: build/web
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
